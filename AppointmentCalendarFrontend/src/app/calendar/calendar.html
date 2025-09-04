@@ -1,0 +1,42 @@
+<div class="calendar-wrapper">
+  <full-calendar #fullcalendar [options]="calendarOptions"></full-calendar>
+</div>
+
+<div *ngIf="showModal" class="modal-backdrop">
+  <div class="modal">
+    <h3 class="modal-title">
+      {{ viewMode === 'edit' ? (newAppointment.id ? 'Randevuyu Düzenle' : 'Yeni Randevu') : 'Randevu Detayı' }}
+    </h3>
+
+    <div *ngIf="viewMode === 'detail'" class="modal-content">
+      <p><strong>Başlık:</strong> {{ newAppointment.title }}</p>
+      <p><strong>Açıklama:</strong> {{ newAppointment.description }}</p>
+      <p><strong>Başlangıç:</strong> {{ newAppointment.startDate | date:'dd.MM.yyyy HH:mm' }}</p>
+      <p><strong>Bitiş:</strong> {{ newAppointment.endDate | date:'dd.MM.yyyy HH:mm' }}</p>
+      <div class="modal-buttons">
+        <button class="btn-edit" (click)="enableEdit()">Düzenle</button>
+        <button class="btn-delete" (click)="deleteAppointment()">Sil</button>
+        <button class="btn-cancel" (click)="cancelAppointment()">Kapat</button>
+      </div>
+    </div>
+
+    <div *ngIf="viewMode === 'edit'" class="modal-content">
+      <label>Başlık:</label>
+      <input type="text" [(ngModel)]="newAppointment.title" placeholder="Randevu başlığı" />
+
+      <label>Açıklama:</label>
+      <textarea [(ngModel)]="newAppointment.description" placeholder="Açıklama girin"></textarea>
+
+      <label>Başlangıç Tarihi & Saati:</label>
+      <input type="datetime-local" [(ngModel)]="newAppointment.startDate" />
+
+      <label>Bitiş Tarihi & Saati:</label>
+      <input type="datetime-local" [(ngModel)]="newAppointment.endDate" />
+
+      <div class="modal-buttons">
+        <button class="btn-save" (click)="saveAppointment()">Kaydet</button>
+        <button class="btn-cancel" (click)="cancelAppointment()">İptal</button>
+      </div>
+    </div>
+  </div>
+</div>

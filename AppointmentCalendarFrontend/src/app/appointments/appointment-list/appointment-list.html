@@ -1,0 +1,57 @@
+<div class="appointment-container">
+  <h2>📅 Yaklaşan Randevular</h2>
+  <div class="card-grid">
+    <div *ngFor="let app of upcomingAppointments" class="card upcoming">
+      <div class="card-content">
+        <h3>{{ app.title }}</h3>
+        <p>{{ app.startDate | date:'short' }}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn edit" (click)="openEditModal(app)"> Güncelle</button>
+        <button class="btn delete" (click)="deleteAppointment(app.id!)"> Sil</button>
+      </div>
+    </div>
+    <p *ngIf="upcomingAppointments.length === 0" class="empty">Yaklaşan randevu yok</p>
+  </div>
+
+  <h2>⌛ Geçmiş Randevular</h2>
+  <div class="card-grid">
+    <div *ngFor="let app of pastAppointments" class="card past">
+      <div class="card-content">
+        <h3>{{ app.title }}</h3>
+        <p>{{ app.startDate | date:'short' }}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn edit" (click)="openEditModal(app)"> Güncelle</button>
+        <button class="btn delete" (click)="deleteAppointment(app.id!)"> Sil</button>
+      </div>
+    </div>
+    <p *ngIf="pastAppointments.length === 0" class="empty">Geçmiş randevu yok</p>
+  </div>
+</div>
+
+<div *ngIf="showModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>✏️ Randevuyu Güncelle / Oluştur</h3>
+
+    <div *ngIf="selectedAppointment" class="form">
+      <label>Başlık</label>
+      <input type="text" [(ngModel)]="selectedAppointment.title" class="form-input"/>
+
+      <label>Açıklama</label>
+      <textarea [(ngModel)]="selectedAppointment.description" class="form-input"></textarea>
+
+      <label>Başlangıç</label>
+      <input type="datetime-local" [(ngModel)]="selectedAppointment.startDate" class="form-input"/>
+
+      <label>Bitiş</label>
+      <input type="datetime-local" [(ngModel)]="selectedAppointment.endDate" class="form-input"/>
+
+      <div class="modal-buttons">
+        <button class="btn sync" (click)="saveAppointment(true)">💾 Kaydet & Google'a Senkronize Et</button>
+        <button class="btn save" (click)="saveAppointment(false)">💾 Sadece Kaydet</button>
+        <button class="btn cancel" (click)="cancel()">❌ Kapat</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\deniz\\Masa\u00FCst\u00FC\\AppointmentCalendarSolution\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{17DA6A64-F3D5-4B34-82F4-230B374D77B6}|AppointmentCalendar.API\\AppointmentCalendar.API.csproj|c:\\users\\deniz\\masa\u00FCst\u00FC\\appointmentcalendarsolution\\appointmentcalendar.api\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{17DA6A64-F3D5-4B34-82F4-230B374D77B6}|AppointmentCalendar.API\\AppointmentCalendar.API.csproj|solutionrelative:appointmentcalendar.api\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\deniz\\Masa\u00FCst\u00FC\\AppointmentCalendarSolution\\AppointmentCalendar.API\\.gitignore",
+              "RelativeDocumentMoniker": "AppointmentCalendar.API\\.gitignore",
+              "ToolTip": "C:\\Users\\deniz\\Masa\u00FCst\u00FC\\AppointmentCalendarSolution\\AppointmentCalendar.API\\.gitignore",
+              "RelativeToolTip": "AppointmentCalendar.API\\.gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-09-04T23:15:58.447Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
